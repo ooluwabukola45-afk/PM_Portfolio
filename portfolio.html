@@ -1,972 +1,225 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Bukola Ogunlowo — Associate Product Manager portfolio." />
-  <title>Bukola Ogunlowo | Associate Product Manager</title>
-
-  <style>
-    /* ------------------------------
-       Design tokens
-    ------------------------------ */
-    :root {
-      --bg: #f7f8fc;
-      --surface: #ffffff;
-      --text: #171923;
-      --muted: #687080;
-      --line: #e7e9ef;
-      --primary: #5b4bdb;
-      --primary-dark: #4637ba;
-      --soft: #efedff;
-      --dark: #171827;
-      --radius: 22px;
-      --shadow: 0 18px 50px rgba(27, 31, 52, 0.08);
-      --max: 1120px;
-    }
-
-    /* ------------------------------
-       Base / reset
-    ------------------------------ */
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-        "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    body.menu-open { overflow: hidden; }
-
-    img { display: block; max-width: 100%; }
-
-    a { color: inherit; text-decoration: none; }
-
-    button,
-    a { -webkit-tap-highlight-color: transparent; }
-
-    button {
-      font: inherit;
-      border: 0;
-      cursor: pointer;
-    }
-
-    .container {
-      width: min(92%, var(--max));
-      margin-inline: auto;
-    }
-
-    .section {
-      padding: 100px 0;
-      scroll-margin-top: 76px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--primary);
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 28px;
-      height: 2px;
-      background: currentColor;
-      border-radius: 999px;
-    }
-
-    .section-heading {
-      max-width: 680px;
-      margin-bottom: 42px;
-    }
-
-    .section-heading h2 {
-      font-size: clamp(2rem, 4vw, 3.1rem);
-      line-height: 1.05;
-      letter-spacing: -0.04em;
-      margin-bottom: 14px;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      font-size: 1.03rem;
-    }
-
-    /* ------------------------------
-       Navigation
-    ------------------------------ */
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(247, 248, 252, 0.88);
-      border-bottom: 1px solid rgba(231, 233, 239, 0.8);
-      backdrop-filter: blur(18px);
-    }
-
-    .nav-inner {
-      min-height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .brand {
-      font-weight: 900;
-      letter-spacing: -0.04em;
-      font-size: 1.05rem;
-    }
-
-    .brand span { color: var(--primary); }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 30px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      font-size: 0.92rem;
-      font-weight: 700;
-      transition: color 180ms ease;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active { color: var(--text); }
-
-    .menu-toggle {
-      display: none;
-      width: 42px;
-      height: 42px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      border-radius: 12px;
-      place-items: center;
-    }
-
-    .menu-toggle span,
-    .menu-toggle span::before,
-    .menu-toggle span::after {
-      width: 18px;
-      height: 2px;
-      background: var(--text);
-      border-radius: 999px;
-      display: block;
-      position: relative;
-    }
-
-    .menu-toggle span::before,
-    .menu-toggle span::after {
-      content: "";
-      position: absolute;
-      left: 0;
-    }
-
-    .menu-toggle span::before { top: -6px; }
-    .menu-toggle span::after { top: 6px; }
-
-    /* ------------------------------
-       Buttons
-    ------------------------------ */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      min-height: 48px;
-      padding: 0 20px;
-      border-radius: 13px;
-      font-size: 0.9rem;
-      font-weight: 800;
-      transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .btn-primary {
-      color: #fff;
-      background: var(--primary);
-      box-shadow: 0 12px 26px rgba(91, 75, 219, 0.22);
-    }
-
-    .btn-primary:hover { background: var(--primary-dark); }
-
-    .btn-secondary {
-      color: var(--text);
-      background: var(--surface);
-      border: 1px solid var(--line);
-    }
-
-    /* ------------------------------
-       Hero
-    ------------------------------ */
-    .hero {
-      min-height: calc(100vh - 72px);
-      display: grid;
-      align-items: center;
-      padding: 76px 0 88px;
-      overflow: hidden;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
-      align-items: center;
-      gap: 70px;
-    }
-
-    .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 8px 12px;
-      background: var(--soft);
-      border: 1px solid #dedaff;
-      border-radius: 999px;
-      color: #4e42b9;
-      font-size: 0.78rem;
-      font-weight: 800;
-      margin-bottom: 22px;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #46b87a;
-      box-shadow: 0 0 0 4px rgba(70, 184, 122, 0.12);
-    }
-
-    .hero h1 {
-      max-width: 760px;
-      font-size: clamp(3rem, 7vw, 5.8rem);
-      line-height: 0.94;
-      letter-spacing: -0.065em;
-      margin-bottom: 24px;
-    }
-
-    .hero h1 .accent { color: var(--primary); }
-
-    .hero-copy {
-      max-width: 650px;
-      color: var(--muted);
-      font-size: clamp(1rem, 1.7vw, 1.18rem);
-      margin-bottom: 30px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 30px;
-    }
-
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .pill {
-      padding: 8px 11px;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      color: #525969;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .hero-visual {
-      position: relative;
-      display: grid;
-      place-items: center;
-    }
-
-    .portrait-frame {
-      width: min(100%, 410px);
-      aspect-ratio: 0.82;
-      position: relative;
-      border-radius: 34px;
-      background:
-        radial-gradient(circle at 30% 20%, #ffffff 0 10%, transparent 35%),
-        linear-gradient(145deg, #e9e6ff 0%, #f9f9fd 52%, #d9d5fa 100%);
-      border: 1px solid #dfdced;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-
-    .portrait-frame::after {
-      content: "";
-      position: absolute;
-      inset: 18px;
-      border: 1px solid rgba(91, 75, 219, 0.16);
-      border-radius: 26px;
-      pointer-events: none;
-    }
-
-    .portrait {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      position: relative;
-      z-index: 2;
-    }
-
-    .portrait-fallback {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      text-align: center;
-      padding: 40px;
-      color: #3e347f;
-      z-index: 1;
-    }
-
-    .portrait-fallback strong {
-      display: block;
-      font-size: 5rem;
-      line-height: 1;
-      letter-spacing: -0.08em;
-    }
-
-    .portrait-fallback span {
-      display: block;
-      margin-top: 12px;
-      font-weight: 800;
-      font-size: 0.9rem;
-    }
-
-    .floating-card {
-      position: absolute;
-      left: -28px;
-      bottom: 28px;
-      width: 210px;
-      padding: 16px;
-      background: rgba(255,255,255,0.95);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      box-shadow: var(--shadow);
-      z-index: 4;
-    }
-
-    .floating-card small {
-      color: var(--muted);
-      font-weight: 700;
-      display: block;
-      margin-bottom: 5px;
-    }
-
-    .floating-card strong {
-      font-size: 1.05rem;
-      line-height: 1.2;
-    }
-
-    /* ------------------------------
-       About
-    ------------------------------ */
-    .about {
-      background: #fff;
-      border-block: 1px solid var(--line);
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 0.8fr 1.2fr;
-      gap: 70px;
-      align-items: start;
-    }
-
-    .about-lead {
-      font-size: clamp(1.35rem, 2.5vw, 2rem);
-      line-height: 1.25;
-      font-weight: 750;
-      letter-spacing: -0.03em;
-    }
-
-    .about-copy {
-      color: var(--muted);
-      display: grid;
-      gap: 18px;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 32px;
-    }
-
-    .stat {
-      padding: 20px;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 17px;
-    }
-
-    .stat strong {
-      display: block;
-      font-size: 1.7rem;
-      letter-spacing: -0.05em;
-      margin-bottom: 2px;
-    }
-
-    .stat span {
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    /* ------------------------------
-       Projects
-    ------------------------------ */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .project-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      overflow: hidden;
-      transition: transform 200ms ease, box-shadow 200ms ease;
-    }
-
-    .project-card:hover {
-      transform: translateY(-6px);
-      box-shadow: var(--shadow);
-    }
-
-    .project-image {
-      height: 215px;
-      width: 100%;
-      object-fit: cover;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .project-content {
-      padding: 24px;
-    }
-
-    .project-tag {
-      display: inline-flex;
-      color: var(--primary);
-      background: var(--soft);
-      padding: 6px 9px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 900;
-      margin-bottom: 15px;
-    }
-
-    .project-card h3 {
-      font-size: 1.3rem;
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-      margin-bottom: 10px;
-    }
-
-    .project-card p {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 20px;
-    }
-
-    .project-link {
-      color: var(--text);
-      font-weight: 900;
-      font-size: 0.85rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .project-link:hover { color: var(--primary); }
-
-    /* ------------------------------
-       Contact
-    ------------------------------ */
-    .contact-card {
-      background: var(--dark);
-      color: #fff;
-      border-radius: 30px;
-      padding: clamp(30px, 7vw, 70px);
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 40px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .contact-card::before,
-    .contact-card::after {
-      content: "";
-      position: absolute;
-      width: 280px;
-      height: 280px;
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-
-    .contact-card::before { right: -130px; top: -150px; }
-    .contact-card::after { right: -80px; bottom: -190px; }
-
-    .contact-card > * { position: relative; z-index: 2; }
-
-    .contact-card .eyebrow { color: #a79eff; }
-
-    .contact-card h2 {
-      max-width: 650px;
-      font-size: clamp(2rem, 4vw, 3.6rem);
-      line-height: 1;
-      letter-spacing: -0.05em;
-      margin-bottom: 14px;
-    }
-
-    .contact-card p {
-      color: #b8bac7;
-      max-width: 580px;
-    }
-
-    .contact-actions {
-      display: grid;
-      gap: 10px;
-      min-width: 210px;
-    }
-
-    .contact-actions .btn-secondary {
-      background: rgba(255,255,255,0.08);
-      border-color: rgba(255,255,255,0.14);
-      color: #fff;
-    }
-
-    /* ------------------------------
-       Footer
-    ------------------------------ */
-    footer {
-      padding: 28px 0;
-      color: var(--muted);
-      font-size: 0.8rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 18px;
-    }
-
-    .footer-links a:hover { color: var(--text); }
-
-    /* ------------------------------
-       Responsive
-    ------------------------------ */
-    @media (max-width: 900px) {
-      .hero-grid,
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        padding-top: 58px;
-      }
-
-      .hero-visual {
-        justify-content: start;
-      }
-
-      .portrait-frame {
-        width: min(100%, 360px);
-      }
-
-      .floating-card { left: 12px; }
-
-      .projects-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .contact-card {
-        grid-template-columns: 1fr;
-      }
-
-      .contact-actions {
-        width: 100%;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 700px) {
-      .nav-inner { min-height: 64px; }
-
-      .menu-toggle { display: grid; }
-
-      .nav-links {
-        position: fixed;
-        inset: 64px 0 auto 0;
-        display: none;
-        padding: 20px 6%;
-        background: rgba(247, 248, 252, 0.98);
-        border-bottom: 1px solid var(--line);
-        box-shadow: 0 20px 30px rgba(20, 25, 45, 0.08);
-      }
-
-      .nav-links.open {
-        display: grid;
-      }
-
-      .nav-links a {
-        display: block;
-        padding: 9px 0;
-      }
-
-      .section {
-        padding: 78px 0;
-      }
-
-      .hero h1 {
-        font-size: clamp(3rem, 15vw, 4.5rem);
-      }
-
-      .hero-actions .btn {
-        width: 100%;
-      }
-
-      .stats,
-      .projects-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .project-image {
-        height: 230px;
-      }
-
-      .contact-actions {
-        grid-template-columns: 1fr;
-      }
-
-      .footer-inner {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Bukola Ogunlowo — Associate Product Manager portfolio">
+<title>Bukola Ogunlowo | Product Manager</title>
+<style>
+:root{--bg:#0c0b10;--panel:#18151f;--panel2:#211b2b;--orange:#ff6b00;--cream:#f4efe7;--white:#fff;--muted:#aaa5b3;--line:rgba(255,255,255,.09);--max:1160px;--serif:Georgia,"Times New Roman",serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{background:radial-gradient(circle at 80% 0%,rgba(76,31,120,.22),transparent 28rem),var(--bg);color:var(--cream);font-family:var(--sans);line-height:1.6}body.menu-open{overflow:hidden}a{color:inherit;text-decoration:none}button{font:inherit}.container{width:min(91.5%,var(--max));margin:auto}.section{padding:105px 0;scroll-margin-top:75px}.eyebrow,.hero-kicker,.project-type,.decision-label{color:var(--orange);text-transform:uppercase;letter-spacing:.16em;font-size:.65rem;font-weight:900}.section-intro{max-width:720px;margin-bottom:45px}.section-intro h2{font-family:var(--serif);font-size:clamp(2.6rem,5vw,4.5rem);line-height:.95;letter-spacing:-.045em;color:var(--white);margin:12px 0 17px}.section-intro p:last-child{color:var(--muted);font-size:.92rem}.nav{position:sticky;top:0;z-index:20;background:rgba(12,11,16,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav-inner{min-height:70px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:950;letter-spacing:-.05em}.brand span{color:var(--orange)}.nav-links{display:flex;list-style:none;gap:26px;align-items:center}.nav-links a{color:#aaa6ae;font-size:.76rem;font-weight:750}.nav-links a:hover,.nav-links a.active{color:#fff}.nav-cta{background:var(--orange);color:#160d07!important;padding:10px 16px;border-radius:999px}.menu{display:none;background:var(--panel);color:#fff;border:1px solid var(--line);border-radius:10px;padding:9px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:0 18px;border-radius:999px;border:1px solid var(--line);font-size:.76rem;font-weight:850;transition:.2s}.btn:hover{transform:translateY(-2px)}.primary{background:var(--orange);color:#170d07;border-color:var(--orange)}.hero{min-height:calc(100vh - 70px);display:flex;align-items:center;border-bottom:1px solid var(--line);position:relative;overflow:hidden}.hero:before{content:"";position:absolute;right:-280px;top:-220px;width:620px;height:620px;background:radial-gradient(circle,rgba(82,27,126,.45),transparent 68%)}.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) 360px;gap:75px;align-items:center;padding:80px 0 100px}.hero-kicker{margin-bottom:23px}.hero h1{font-family:var(--serif);font-size:clamp(3.5rem,7.5vw,7.2rem);line-height:.87;letter-spacing:-.065em;color:#fff;margin-bottom:25px}.hero h1 em{color:var(--orange);font-style:italic;font-weight:500}.hero-copy{max-width:640px;color:#b2aeb7;font-size:.96rem;line-height:1.75;margin-bottom:30px}.hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-bottom:34px}.hero-pills{display:flex;gap:18px;flex-wrap:wrap;color:#77727d;font-size:.68rem;font-weight:700}.hero-pills span:before{content:"•";color:var(--orange);margin-right:7px}.headshot{aspect-ratio:.82;border:1px solid var(--line);border-radius:26px;overflow:hidden;background:linear-gradient(145deg,#2b2233,#111016 65%,#321653);position:relative;box-shadow:0 30px 90px rgba(0,0,0,.4)}.headshot img{width:100%;height:100%;object-fit:cover}.placeholder{height:100%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 35%,rgba(255,107,0,.25),transparent 28%),linear-gradient(145deg,#2b2233,#111016 65%,#321653)}.placeholder b{font:7rem/1 var(--serif);color:var(--orange)}.placeholder small{display:block;color:#a8a2ad;font-weight:700}.headshot-note{position:absolute;left:18px;right:18px;bottom:18px;background:rgba(11,10,14,.78);border:1px solid var(--line);border-radius:12px;padding:11px;color:#d6d1da;font-size:.66rem}.metrics{border-bottom:1px solid var(--line)}.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr)}.metric{padding:35px 22px;border-right:1px solid var(--line)}.metric:first-child{padding-left:0}.metric:last-child{border:0;padding-right:0}.metric b{display:block;color:var(--orange);font:3rem/1 var(--serif)}.metric span{color:#85808b;font-size:.67rem;font-weight:700}.about{background:radial-gradient(circle at 0 50%,rgba(53,24,93,.25),transparent 30rem)}.about-grid,.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:90px}.about-lead{font:clamp(2.1rem,4vw,3.7rem)/.98 var(--serif);letter-spacing:-.045em;color:#fff}.about-copy{color:var(--muted);font-size:.92rem}.about-copy p+p{margin-top:18px}.about-copy strong{color:var(--cream)}.about-actions{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap}.capabilities{background:#111016}.capability-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.capability{min-height:160px;padding:24px;border-radius:17px;background:#1a1720;border:1px solid rgba(255,255,255,.07)}.capability i{color:var(--orange);font-style:normal;font-size:.62rem;font-weight:900}.capability h3{font:1.4rem/1.05 var(--serif);color:#fff;margin:14px 0 8px}.capability p{color:#89848f;font-size:.73rem}.projects{background:#0e0d12}.project-stack{display:grid;gap:16px}.project{min-height:390px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:#17141c;isolation:isolate}.project:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(11,10,14,.99) 0%,rgba(11,10,14,.92) 38%,rgba(11,10,14,.5) 75%,rgba(11,10,14,.75) 100%),var(--image);background-size:cover;background-position:center;transition:.5s}.project:hover:before{transform:scale(1.025)}.project-content{min-height:390px;max-width:720px;padding:40px;display:flex;flex-direction:column;justify-content:center}.project-type{margin-bottom:13px}.project h3{font:clamp(2.2rem,4vw,3.5rem)/.95 var(--serif);letter-spacing:-.045em;color:#fff;margin-bottom:12px}.project-summary{color:#b3aeb8;font-size:.81rem;max-width:620px}.decision{max-width:620px;margin-top:19px;padding:12px 15px;border-left:2px solid var(--orange);background:rgba(10,9,13,.62)}.decision-label{font-size:.56rem;margin-bottom:5px}.decision p{color:#d0cbd2;font-size:.7rem;line-height:1.5}.meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;color:#88828e;font-size:.61rem;font-weight:700}.meta strong{color:#d8d3dc}.case{margin-top:19px;color:var(--orange);font-size:.67rem;font-weight:900}.decisions{background:linear-gradient(120deg,rgba(49,17,82,.5),transparent 55%),#15111a}.decision-grid{display:grid;grid-template-columns:repeat(5,1fr);border-block:1px solid var(--line)}.step{padding:28px 20px 35px;border-right:1px solid var(--line)}.step:last-child{border:0}.step i{color:var(--orange);font-style:normal;font-size:.62rem;font-weight:900}.step h3{font:1.35rem/1.05 var(--serif);color:#fff;margin:15px 0 8px}.step p{color:#85808b;font-size:.67rem}.contact{background:radial-gradient(circle at 85% 45%,rgba(81,27,124,.35),transparent 35rem)}.contact h2{font:clamp(3rem,6vw,5.7rem)/.88 var(--serif);letter-spacing:-.06em;color:#fff;margin:12px 0 20px}.contact-copy{color:#aaa5b0;max-width:560px;font-size:.87rem}.contact-links{display:grid;gap:12px;margin-top:28px}.contact-link{display:flex;gap:13px;align-items:center;color:#d5d0d8;font-size:.77rem;font-weight:700}.icon{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#211c28;color:var(--orange);font-size:.68rem}.contact-card{background:linear-gradient(145deg,#211a2a,#17131e);border:1px solid var(--line);border-radius:22px;padding:28px}.contact-card label{display:block;color:#8d8792;font-size:.58rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px}.contact-card input,.contact-card textarea{width:100%;background:#110f14;color:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:15px;outline:none;font:inherit;font-size:.75rem}.contact-card textarea{min-height:125px;resize:vertical}.contact-card input:focus,.contact-card textarea:focus{border-color:rgba(255,107,0,.7)}.contact-card button{width:100%;cursor:pointer}footer{border-top:1px solid var(--line);padding:30px 0;background:#0b0a0e}.footer{display:flex;justify-content:space-between;gap:20px;align-items:center}.footer-brand{font-weight:900}.footer-brand span{color:var(--orange)}.footer-copy,.footer-links{color:#66616c;font-size:.64rem}.footer-links{display:flex;gap:18px}.footer-links a:hover{color:var(--orange)}
+@media(max-width:900px){.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:45px}.headshot{width:min(100%,370px)}.capability-grid{grid-template-columns:1fr 1fr}.decision-grid{grid-template-columns:repeat(2,1fr)}.step:nth-child(2n){border-right:0}.step{border-bottom:1px solid var(--line)}.metrics-grid{grid-template-columns:1fr 1fr}.metric:nth-child(2){border-right:0}.metric:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:700px){.nav-inner{min-height:62px}.menu{display:block}.nav-links{display:none;position:fixed;top:62px;left:0;right:0;padding:18px 5%;background:#0d0c11;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:0}.nav-links.open{display:flex}.nav-links li{width:100%}.nav-links a{display:block;padding:12px 0}.nav-cta{display:inline-block!important;padding:10px 15px!important}.section{padding:78px 0}.hero-grid{padding:64px 0 75px}.hero h1{font-size:clamp(3.2rem,16vw,5rem)}.hero-actions .btn{width:100%}.hero-pills{display:grid;gap:7px}.section-intro h2{font-size:2.8rem}.metrics-grid{grid-template-columns:1fr 1fr}.metric{padding:27px 15px}.metric:first-child{padding-left:0}.metric:nth-child(2){padding-right:0}.metric b{font-size:2.4rem}.capability-grid,.decision-grid{grid-template-columns:1fr}.step,.step:nth-child(2n){border-right:0;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:0}.project,.project-content{min-height:500px}.project-content{padding:27px;justify-content:flex-end}.footer{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.project:before,.btn{transition:none}}
+</style>
 </head>
-
 <body>
-  <!-- Sticky semantic navigation -->
-  <header class="nav">
-    <div class="container nav-inner">
-      <a class="brand" href="#home" aria-label="Bukola Ogunlowo home">
-        Bukola<span>.</span>
-      </a>
+<header class="nav">
+<div class="container nav-inner">
+<a class="brand" href="#home">Oluwabukola Ogunlowo<span>.</span></a>
+<button class="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+<nav><ul class="nav-links">
+<li><a href="#about">About</a></li><li><a href="#capabilities">What I Do</a></li>
+<li><a href="#projects">Work</a></li><li><a href="#decisions">How I Think</a></li>
+<li><a href="#contact">Contact</a></li><li><a class="nav-cta" href="#contact">Let's Work Together</a></li>
+</ul></nav>
+</div>
+</header>
 
-      <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span>
-      </button>
+<main>
+<section id="home" class="hero">
+<div class="container hero-grid">
+<div>
+<p class="hero-kicker">Product Manager · Technical Product Manager . Project Manager</p>
+<h1>I turn complex problems into <em>products people can actually use.</em></h1>
+<p class="hero-copy">I’m Oluwabukola Ogunlowo. I work across product requirements, QA, technical delivery and user experience — translating messy problems into clear decisions, useful product experiences and actionable work for engineering and design teams.</p>
+<div class="hero-actions"><a class="btn primary" href="#projects">See My Work →</a><a class="btn" href="#contact">Let's Work Together</a></div>
+<div class="hero-pills"><span>Product Thinking</span><span>Requirements</span><span>Product Operations</span><span>Project Management</span></div>
+</div>
+<div class="headshot">
+<img src="my image.jpg" alt="Bukola Ogunlowo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+<div class="placeholder" style="display:none"><div><b>BO</b><small>Product Manager</small></div></div>
+<div class="headshot-note">Product-minded · Technical foundation · User-focused</div>
+</div>
+</div>
+</section>
 
-      <nav aria-label="Primary navigation">
-        <ul class="nav-links">
-          <li><a href="#home" class="active">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+<section class="metrics" aria-label="Highlights"><div class="container metrics-grid">
+<div class="metric"><b>2+</b><span>Years across product, QA & technical delivery</span></div>
+<div class="metric"><b>10+</b><span>Product initiatives documented and shaped</span></div>
+<div class="metric"><b>75%</b><span>Reduction in weekly support tickets</span></div>
+<div class="metric"><b>1,000+</b><span>Learners supported through e-learning products</span></div>
+</div></section>
+<section id="about" class="section about">
+  <div class="container">
 
-  <main>
-    <!-- Hero -->
-    <section id="home" class="hero" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div>
-          <div class="status">
-            <span class="status-dot" aria-hidden="true"></span>
-            Open to product opportunities
-          </div>
+    <p class="eyebrow about-label">About</p>
 
-          <p class="eyebrow">Associate Product Manager</p>
+    <div class="about-grid">
 
-          <h1 id="hero-title">
-            I build products<br />
-            <span class="accent">people can use.</span>
-          </h1>
-
-          <p class="hero-copy">
-            I’m Bukola Ogunlowo, an Associate Product Manager with a technical
-            foundation in Computer Science, focused on turning user and business
-            needs into clear requirements, thoughtful experiences, and reliable delivery.
-          </p>
-
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects">View my work <span aria-hidden="true">↗</span></a>
-            <a class="btn btn-secondary" href="#contact">Let's connect</a>
-          </div>
-
-          <div class="hero-meta" aria-label="Areas of expertise">
-            <span class="pill">Product Requirements</span>
-            <span class="pill">Technical Product</span>
-            <span class="pill">QA & Delivery</span>
-          </div>
-        </div>
-
-        <div class="hero-visual">
-          <div class="portrait-frame">
-            <!--
-              Add the portfolio owner's headshot as "assets/headshot.jpg".
-              The accessible project files did not contain a standalone headshot,
-              so this graceful fallback keeps the page usable until the photo is added.
-            -->
-            <img
-              class="portrait"
-              src="assets/headshot.jpg"
-              alt="Bukola Ogunlowo, Associate Product Manager"
-              onerror="this.style.display='none';"
-            />
-            <div class="portrait-fallback" aria-hidden="true">
-              <div>
-                <strong>BO</strong>
-                <span>Associate Product Manager</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="floating-card">
-            <small>Currently focused on</small>
-            <strong>Product discovery, requirements & technical delivery</strong>
-          </div>
-        </div>
+      <div>
+        <p class="about-lead">
+          A product thinker with a technical background who enjoys making complex systems feel simpler.
+        </p>
       </div>
-    </section>
 
-    <!-- About -->
-    <section id="about" class="section about" aria-labelledby="about-title">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">About me</p>
-          <h2 id="about-title">Technical enough to understand the system. Product-minded enough to improve it.</h2>
-        </div>
+      <div class="about-copy">
 
-        <div class="about-grid">
-          <div>
-            <p class="about-lead">
-              I sit at the intersection of users, business needs, design, and engineering.
-            </p>
-          </div>
+<p>I started my career in engineering, building and testing software and 
+  learning how technology works behind the scenes. Over time, I realized that what I 
+  enjoyed most wasn’t just building the technology — it was understanding the people using it, 
+  the problems they were trying to solve, and how the product could work better for them.</p>
 
-          <div class="about-copy">
-            <p>
-              I’ve worked across software development, technical operations, QA, and product
-              delivery. That mix has shaped how I approach product work: start with the problem,
-              make the requirements clear, understand the technical implications, and stay close
-              enough to delivery to know whether the solution actually works.
-            </p>
+<p>That realization led me toward Product Management, where I work at the intersection of 
+people, technology, and business. Today, I turn user and business needs into clear 
+product requirements, work closely with engineering and other teams, and think through 
+how products can be made simpler and more useful.</p>
 
-            <p>
-              My current product work includes account management, certification, notifications,
-              onboarding, security, support experiences, and learner journeys for an e-learning
-              platform serving 1,000+ learners.
-            </p>
+<p>My technical background shapes how I approach product. 
+I’m comfortable working with APIs, databases, software development, QA, 
+and system architecture, which helps me communicate with technical teams and 
+understand what happens beyond the interface.</p>
 
-            <p>
-              I’m especially interested in technical product management, SaaS products,
-              workflow improvements, user experience, and building simple solutions to problems
-              that can otherwise become complicated.
-            </p>
+<p>What I bring isn’t just a list of features I’ve worked on —
+ it’s the judgment behind the decisions: knowing which problem is worth solving, 
+ which feature to prioritize, which to cut, and which to delay until there’s better data.
+  I’m especially interested in building products that solve real problems and create better 
+  experiences for the people using them.</p>
+<div class="about-actions"><a class="btn primary" href="#projects">Explore My Projects →</a><a class="btn" href="#contact">Get In Touch</a></div>
+</div></div></section>
 
-            <div class="stats" aria-label="Career highlights">
-              <div class="stat">
-                <strong>8+</strong>
-                <span>Product features supported</span>
-              </div>
-              <div class="stat">
-                <strong>10+</strong>
-                <span>Live defects identified</span>
-              </div>
-              <div class="stat">
-                <strong>1,000+</strong>
-                <span>Learners supported</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+<section id="capabilities" class="section capabilities"><div class="container">
+<div class="section-intro"><p class="eyebrow">What I help teams do</p><h2>Problems worth solving, solved with structure.</h2><p>I bring clarity from the first problem statement through requirements, validation, delivery and iteration.</p></div>
 
-    <!-- Projects / Case studies -->
-    <section id="projects" class="section" aria-labelledby="projects-title">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">Selected work</p>
-          <h2 id="projects-title">Case studies from real product problems.</h2>
-          <p>
-            A few examples of how I approach product problems from discovery and requirements
-            through design collaboration, validation, and delivery.
-          </p>
-        </div>
+<style>
+.capability {
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+  cursor: pointer;
+}
 
-        <div class="projects-grid">
-          <article class="project-card">
-            <img class="project-image" src="assets/account-settings.png"
-                 alt="Account Settings product dashboard" loading="lazy" />
-            <div class="project-content">
-              <span class="project-tag">Account & Access</span>
-              <h3>Account Settings Hub</h3>
-              <p>
-                Consolidated account functions across four user roles into a clearer,
-                role-aware experience with defined permissions, edge cases, and acceptance criteria.
-              </p>
-              <a class="project-link" href="#contact">Discuss the case study <span>→</span></a>
-            </div>
-          </article>
+.capability-grid:hover .capability:not(:hover) {
+  opacity: 0.55;
+  transform: scale(0.99);
+}
 
-          <article class="project-card">
-            <img class="project-image" src="assets/notifications.png"
-                 alt="Product notification experience mockup" loading="lazy" />
-            <div class="project-content">
-              <span class="project-tag">Product Operations</span>
-              <h3>Notification & Preferences</h3>
-              <p>
-                Designed product rules for notification triggers, categories, delivery frequency,
-                user preferences, and role-specific behavior across the platform.
-              </p>
-              <a class="project-link" href="#contact">Discuss the case study <span>→</span></a>
-            </div>
-          </article>
+.capability:hover {
+  opacity: 1;
+  transform: translateY(-6px) scale(1.02);
+  border-color: rgba(255, 107, 0, 0.6);
+  background: #1c1921;
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.35),
+    0 0 25px rgba(255, 107, 0, 0.08);
+}
 
-          <article class="project-card">
-            <img class="project-image" src="assets/support-hub.png"
-                 alt="Help and Support product dashboard" loading="lazy" />
-            <div class="project-content">
-              <span class="project-tag">Customer Experience</span>
-              <h3>Help & Support Hub</h3>
-              <p>
-                Structured recurring questions and support tickets into a self-service
-                experience designed to help users find answers before needing human support.
-              </p>
-              <a class="project-link" href="#contact">Discuss the case study <span>→</span></a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+.capability i {
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
 
-    <!-- Contact -->
-    <section id="contact" class="section" aria-labelledby="contact-title">
-      <div class="container">
-        <div class="contact-card">
-          <div>
-            <p class="eyebrow">Contact</p>
-            <h2 id="contact-title">Have a product problem worth solving?</h2>
-            <p>
-              I’m open to conversations about Associate Product Manager,
-              Technical Product, and Product Operations opportunities.
-            </p>
-          </div>
+.capability:hover i {
+  transform: translateX(4px);
+  color: #ff6b00;
+}
 
-          <div class="contact-actions">
-            <a class="btn btn-primary" href="mailto:ooluwabukola45@gmail.com">
-              Email me
-            </a>
-            <a class="btn btn-secondary"
-               href="https://www.linkedin.com/in/bukola-ogunlowo"
-               target="_blank"
-               rel="noopener noreferrer">
-              LinkedIn ↗
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+.capability h3 {
+  transition: transform 0.3s ease;
+}
 
-  <footer>
-    <div class="container footer-inner">
-      <p>© <span id="year"></span> Bukola Ogunlowo. Built with HTML, CSS & JavaScript.</p>
-      <div class="footer-links">
-        <a href="#home">Back to top ↑</a>
-        <a href="mailto:ooluwabukola45@gmail.com">Email</a>
-        <a href="https://www.linkedin.com/in/bukola-ogunlowo" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      </div>
-    </div>
-  </footer>
+.capability:hover h3 {
+  transform: translateX(3px);
+}
+</style>
 
-  <script>
-    // Mobile navigation
-    const menuButton = document.querySelector(".menu-toggle");
-    const navLinks = document.querySelector(".nav-links");
+<div class="capability-grid">
+<article class="capability"><i>01</i><h3>Product Discovery</h3><p>Turn ambiguous user and business problems into clear product opportunities and requirements.</p></article>
+<article class="capability"><i>02</i><h3>Product Requirements</h3><p>Translate ideas into PRDs, user stories, business rules and acceptance criteria teams can execute.</p></article>
+<article class="capability"><i>03</i><h3>Prioritization</h3><p>Use frameworks such as RICE and MoSCoW to make trade-offs visible and keep teams focused.</p></article>
+<article class="capability"><i>04</i><h3>Technical Product</h3><p>Understand APIs, data flows, architecture and technical constraints well enough to make better product decisions.</p></article>
+<article class="capability"><i>05</i><h3>QA & Delivery</h3><p>Stay close to implementation, test end-to-end flows and identify issues before they become user problems.</p></article>
+<article class="capability"><i>06</i><h3>Product Operations</h3><p>Improve workflows, support experiences, onboarding and internal product processes so teams can operate better.</p></article>
+</div></div></section>
 
-    menuButton.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("open");
-      menuButton.setAttribute("aria-expanded", String(isOpen));
-      document.body.classList.toggle("menu-open", isOpen);
-    });
+<section id="projects" class="section projects"><div class="container">
+<div class="section-intro"><p class="eyebrow">Selected work · How I think</p><h2>Not just what I built — but how I decided.</h2><p>Five projects that show the kind of product problems I enjoy: messy requirements, multiple stakeholders, technical constraints and real users who need the product to simply work.</p></div>
+<div class="project-stack">
 
-    // Close mobile menu after selecting a navigation link.
-    document.querySelectorAll(".nav-links a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuButton.setAttribute("aria-expanded", "false");
-        document.body.classList.remove("menu-open");
-      });
-    });
+<article class="project" style="--image:url('assets/account-settings.png')"><div class="project-content">
+<p class="project-type">LMS · Account & Access · SaaS</p><h3>Account Settings & Profile Experience</h3>
+<p class="project-summary">Restructured account and profile requirements for a multi-role learning platform, covering role-specific access, credentials, preferences and the information users need to manage themselves.</p>
+<div class="decision"><div class="decision-label">The decision I’m proud of</div><p>I focused the experience around what each role actually needs to control rather than treating Account Settings as one generic page for everyone.</p></div>
+<div class="meta"><span>Role: <strong>Product / Requirements</strong></span><span>Focus: <strong>UX + Business Rules</strong></span><span>Deliverable: <strong>PRD</strong></span></div><div class="case">How I thought through this →</div>
+</div></article>
 
-    // Highlight the section currently visible in the viewport.
-    const sections = document.querySelectorAll("main section[id]");
-    const navigationItems = document.querySelectorAll(".nav-links a");
+<article class="project" style="--image:url('assets/support-hub.png')"><div class="project-content">
+<p class="project-type">Customer Experience · Support · SaaS</p><h3>Help & Support Hub</h3>
+<p class="project-summary">Designed a self-service support experience that brings FAQs, issue categories and a personal support-ticket view into one clearer journey.</p>
+<div class="decision"><div class="decision-label">The decision I’m proud of</div><p>Instead of making users search through a long FAQ list, I structured support around the user's problem first — then gave them a clear path to raise and track a ticket when self-service is not enough.</p></div>
+<div class="meta"><span>Role: <strong>Product Manager</strong></span><span>Focus: <strong>Self-Service</strong></span><span>Deliverable: <strong>PRD + UX Flow</strong></span></div><div class="case">How I thought through this →</div>
+</div></article>
 
-    const sectionObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
+<article class="project" style="--image:url('assets/notifications.png')"><div class="project-content">
+<p class="project-type">Product Operations · Communication · SaaS</p><h3>Notification Experience</h3>
+<p class="project-summary">Defined a more consistent notification experience around triggers, categories, user preferences and the information users need to act.</p>
+<div class="decision"><div class="decision-label">The decision I’m proud of</div><p>I treated notifications as a product experience rather than a collection of isolated messages — thinking through when a user should be notified, why it matters and what action should follow.</p></div>
+<div class="meta"><span>Role: <strong>Product / Requirements</strong></span><span>Focus: <strong>Workflow Design</strong></span><span>Deliverable: <strong>Product Spec</strong></span></div><div class="case">How I thought through this →</div>
+</div></article>
 
-          navigationItems.forEach((item) => item.classList.remove("active"));
+<article class="project" style="--image:linear-gradient(125deg,#241537,#32125a 45%,#111016)"><div class="project-content">
+<p class="project-type">Onboarding · LMS · Multi-Role Product</p><h3>Organization Admin Onboarding</h3>
+<p class="project-summary">Designed a setup checklist guiding Organization Admins from verification through plan selection, payment, instructors, students, classrooms and certificate configuration.</p>
+<div class="decision"><div class="decision-label">The decision I’m proud of</div><p>I kept the checklist on the dashboard instead of hiding setup inside a modal or tour, so admins can see progress, return later and clearly understand which steps are completed.</p></div>
+<div class="meta"><span>Role: <strong>Product Manager</strong></span><span>Focus: <strong>Onboarding + Activation</strong></span><span>Deliverable: <strong>PRD</strong></span></div><div class="case">How I thought through this →</div>
+</div></article>
 
-          const activeLink = document.querySelector(
-            `.nav-links a[href="#${entry.target.id}"]`
-          );
+<article class="project" style="--image:linear-gradient(125deg,#182a49,#0c1320 55%,#251336)"><div class="project-content">
+<p class="project-type">Technical Product · E-commerce · Architecture</p><h3>Jumia — Product & System Architecture Breakdown</h3>
+<p class="project-summary">Broke down a large e-commerce product from the user journey into APIs, services, data flows, external dependencies, failure scenarios and technical trade-offs.</p>
+<div class="decision"><div class="decision-label">The decision I’m proud of</div><p>I moved beyond the visible interface and mapped what happens behind actions such as search, cart, checkout and payment — including what should happen when an external service fails or rate-limits requests.</p></div>
+<div class="meta"><span>Role: <strong>Technical Product</strong></span><span>Focus: <strong>APIs + Data Flow</strong></span><span>Deliverable: <strong>Architecture Analysis</strong></span></div><div class="case">How I thought through this →</div>
+</div></article>
 
-          if (activeLink) activeLink.classList.add("active");
-        });
-      },
-      { rootMargin: "-30% 0px -55% 0px", threshold: 0 }
-    );
+</div></div></section>
 
-    sections.forEach((section) => sectionObserver.observe(section));
+<section id="decisions" class="section decisions"><div class="container">
+<div class="section-intro"><p class="eyebrow">How I decide</p><h2>The judgment behind the work.</h2><p>Good product decisions start with understanding the problem, balancing user and business needs, and making thoughtful trade-offs about what to build next.</p></div>
 
-    // Dynamic footer year.
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+<div class="decision-grid">
+<div class="step"><i>01</i><h3>Start with the problem.</h3><p>Understand the user need, business goal and context before deciding what to build.</p></div>
+
+<div class="step"><i>02</i><h3>Make the problem clear.</h3><p>Turn user needs, business goals and technical constraints into clear product requirements.</p></div>
+
+<div class="step"><i>03</i><h3>Prioritize what matters.</h3><p>Focus on the problems and opportunities that create the most value instead of trying to build everything at once.</p></div>
+
+<div class="step"><i>04</i><h3>Make trade-offs visible.</h3><p>Balance user value, business impact, effort and technical constraints when deciding what moves forward.</p></div>
+
+<div class="step"><i>05</i><h3>Ship. Learn. Improve.</h3><p>Use feedback, data and product outcomes to understand what worked and guide the next iteration.</p></div>
+</div></div></section>
+
+<section id="contact" class="section contact"><div class="container contact-grid">
+<div><p class="eyebrow">Contact</p><h2>Have a problem worth solving?</h2><p class="contact-copy">Whether you're building a product, improving a workflow, or growing a product team — I'd love to talk about the problem behind the brief.</p>
+<div class="contact-links"><a class="contact-link" href="mailto:ooluwabukola45@gmail.com"><span class="icon">✉</span>ooluwabukola45@gmail.com</a><a class="contact-link" href="https://www.linkedin.com/in/bukola-ogunlowo" target="_blank" rel="noopener"><span class="icon">in</span>linkedin.com/in/bukola-ogunlowo</a></div></div>
+<form class="contact-card" id="contact-form"><label for="name">Name</label><input id="name" required placeholder="Your name"><label for="email">Email</label><input id="email" type="email" required placeholder="you@company.com"><label for="message">Message</label><textarea id="message" required placeholder="Tell me about your project or problem..."></textarea><button class="btn primary" type="submit">Send Message →</button></form>
+</div></section>
+</main>
+
+<footer><div class="container footer"><div><div class="footer-brand">Bukola<span>.</span></div><div class="footer-copy">Associate Product Manager · Product Operations · Technical Product</div></div><div class="footer-links"><a href="#home">Home</a><a href="#projects">Work</a><a href="https://www.linkedin.com/in/bukola-ogunlowo" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:ooluwabukola45@gmail.com">Email</a></div><div class="footer-copy">© <span id="year"></span> Bukola Ogunlowo</div></div></footer>
+
+<script>
+const menu=document.querySelector(".menu"),links=document.querySelector(".nav-links");
+menu.addEventListener("click",()=>{const open=links.classList.toggle("open");menu.setAttribute("aria-expanded",open);document.body.classList.toggle("menu-open",open)});
+document.querySelectorAll(".nav-links a").forEach(a=>a.addEventListener("click",()=>{links.classList.remove("open");menu.setAttribute("aria-expanded","false");document.body.classList.remove("menu-open")}));
+const sections=document.querySelectorAll("main section[id]"),navs=document.querySelectorAll(".nav-links a[href^='#']");
+new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;navs.forEach(a=>a.classList.remove("active"));const a=document.querySelector('.nav-links a[href="#'+e.target.id+'"]');if(a)a.classList.add("active")}),{rootMargin:"-35% 0px -50% 0px"}).observe;
+sections.forEach(s=>new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;navs.forEach(a=>a.classList.remove("active"));const a=document.querySelector('.nav-links a[href="#'+e.target.id+'"]');if(a)a.classList.add("active")}),{rootMargin:"-35% 0px -50% 0px"}).observe(s));
+document.getElementById("contact-form").addEventListener("submit",e=>{e.preventDefault();const f=e.currentTarget,n=f.name.value.trim(),em=f.email.value.trim(),m=f.message.value.trim();location.href=`mailto:ooluwabukola45@gmail.com?subject=${encodeURIComponent("Portfolio enquiry from "+n)}&body=${encodeURIComponent("Name: "+n+"\\nEmail: "+em+"\\n\\n"+m)}`});
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
 </body>
 </html>
